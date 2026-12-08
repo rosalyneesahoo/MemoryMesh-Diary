@@ -248,6 +248,3 @@ The supplied project archive contains a credential-shaped value in `.env.example
 
 MemoryMesh is a prototype and research project. Its safest production pattern is human-in-the-loop review for uncertain, conflicting, or high-impact claims. The system’s most valuable next step is more varied, human-resolved data from real usage, followed by evaluation with real embedding and NLI models.
 
-## License
-
-No license file was included in the supplied project. Add a license before distributing the repository publicly.
