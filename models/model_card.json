@@ -1,0 +1,28 @@
+{
+  "model": "EnsembleAdvisor(xgboost+random_forest+logistic+tfidf)",
+  "trained_on": "data/stories/stories.jsonl (all stories, 7 documents)",
+  "trained_at": "2026-12-03",
+  "backends_used_for_features": {
+    "embeddings": "hashing-fallback",
+    "nli": "rule-based-fallback"
+  },
+  "n_features": 71,
+  "classes": [
+    "REPLACE",
+    "MODIFY",
+    "COEXIST",
+    "REJECT",
+    "FLAG_FOR_REVIEW",
+    "ADD_NEW",
+    "LINK_SUPPORT"
+  ],
+  "dev_grouped_cv_macro_f1": [
+    0.43365831460632,
+    0.003636272838166337
+  ],
+  "dev_grouped_cv_accuracy": [
+    0.5133744855967078,
+    0.0076988835118805225
+  ],
+  "note": "Features depend on the embedding/NLI back-ends. If you switch back-ends (e.g. install the real Sentence-BERT + DeBERTa), RETRAIN with `python -m ml.train`."
+}

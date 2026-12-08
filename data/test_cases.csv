@@ -1,0 +1,58 @@
+case_id,scenario_type,split,old_memory,old_source,old_date,new_claim,new_source,new_date,correct_action,subject,predicate,expected_current,expected_previous
+T001,update,practice,Server A runs Python 3.10.,verified_admin,2024-01-01,Server A now runs Python 3.12.,verified_admin,2025-06-10,REPLACE,Server A,python_version,3.12,3.10
+T002,update,practice,Server B runs Ubuntu 20.04.,internal_database,2024-01-01,Server B was upgraded to Ubuntu 22.04.,internal_database,2025-03-02,REPLACE,Server B,operating_system,Ubuntu 22.04,Ubuntu 20.04
+T003,update,test,Server C is located in Bengaluru.,verified_admin,2024-01-01,Server C was relocated to Mumbai.,verified_admin,2025-02-01,REPLACE,Server C,location,Mumbai,Bengaluru
+T004,update,practice,Server A status is Active.,internal_database,2024-01-01,Server A has been decommissioned.,verified_admin,2025-08-01,REPLACE,Server A,status,Decommissioned,Active
+T005,update,practice,Project Falcon is owned by Priya Sharma.,verified_admin,2024-01-01,Project Falcon is now owned by Rahul Mehta.,verified_admin,2025-04-15,REPLACE,Project Falcon,owner,Rahul Mehta,Priya Sharma
+T006,update,test,Employee A works in Finance.,internal_database,2024-01-01,Employee A moved to HR.,verified_admin,2025-03-01,REPLACE,Employee A,department,HR,Finance
+T007,update,practice,Server A in production runs Python 3.10.,verified_admin,2024-01-01,Server A in production now runs Python 3.12.,verified_admin,2025-06-10,REPLACE,Server A,python_version,3.12,3.10
+T008,update,practice,Server D runs Python 3.9.,internal_database,2024-01-01,Server D migrated to Python 3.11 on 2025-05-20.,internal_database,2025-05-22,REPLACE,Server D,python_version,3.11,3.9
+T009,update,test,Employee A works in HR.,verified_admin,2024-01-01,Employee A permanently moved back to Finance.,verified_admin,2025-09-01,REPLACE,Employee A,department,Finance,HR
+T010,update,practice,Server B is located in Chennai.,internal_database,2024-01-01,Server B was moved to Pune on 2025-07-01.,verified_admin,2025-07-02,REPLACE,Server B,location,Pune,Chennai
+T011,update,practice,Server E runs Python 3.8.,known_user,2024-01-01,Server E now runs Python 3.11.,verified_admin,2025-01-10,REPLACE,Server E,python_version,3.11,3.8
+T012,update,test,Project Falcon status is Active.,verified_admin,2024-01-01,Project Falcon status is now Archived.,verified_admin,2025-10-01,REPLACE,Project Falcon,status,Archived,Active
+T013,paraphrase,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,The Python version on Server A is 3.12.,internal_database,2025-06-15,LINK_SUPPORT,Server A,python_version,3.12,
+T014,paraphrase,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Server A is running Python 3.12.,known_user,2025-06-15,LINK_SUPPORT,Server A,python_version,3.12,
+T015,paraphrase,test,Server B runs Ubuntu 22.04.,internal_database,2024-01-01,Server B operating system is Ubuntu 22.04.,verified_admin,2025-06-15,LINK_SUPPORT,Server B,operating_system,Ubuntu 22.04,
+T016,paraphrase,practice,Server C is located in Mumbai.,verified_admin,2024-01-01,Server C is hosted in Mumbai.,internal_database,2025-06-15,LINK_SUPPORT,Server C,location,Mumbai,
+T017,paraphrase,practice,Project Falcon is owned by Priya Sharma.,verified_admin,2024-01-01,The owner of Project Falcon is Priya Sharma.,internal_database,2025-06-15,LINK_SUPPORT,Project Falcon,owner,Priya Sharma,
+T018,paraphrase,test,Employee A works in Finance.,internal_database,2024-01-01,Employee A is in Finance.,known_user,2025-06-15,LINK_SUPPORT,Employee A,department,Finance,
+T019,paraphrase,practice,Server A runs Python 3.12.4.,verified_admin,2024-01-01,Server A runs Python 3.12.,known_user,2025-06-15,LINK_SUPPORT,Server A,python_version,3.12.4,
+T020,paraphrase,practice,Server A status is Active.,internal_database,2024-01-01,Server A is active.,known_user,2025-06-15,LINK_SUPPORT,Server A,status,Active,
+T021,paraphrase,test,Server A in production runs Python 3.12.,verified_admin,2024-01-01,Production Server A uses Python 3.12.,internal_database,2025-06-15,LINK_SUPPORT,Server A,python_version,3.12,
+T022,paraphrase,practice,Server D runs Python 3.11.,internal_database,2024-01-01,Server D uses Python 3.11.,unknown_user,2025-06-15,LINK_SUPPORT,Server D,python_version,3.11,
+T023,modify,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Server A runs Python 3.12.4.,verified_admin,2025-06-15,MODIFY,Server A,python_version,3.12.4,
+T024,modify,practice,Project Falcon is owned by Priya Sharna.,verified_admin,2024-01-01,Correction: Project Falcon is owned by Priya Sharma.,verified_admin,2025-06-15,MODIFY,Project Falcon,owner,Priya Sharma,
+T025,modify,test,Server C is located in Bengalore.,internal_database,2024-01-01,Spelling correction: Server C is located in Bengaluru.,verified_admin,2025-06-15,MODIFY,Server C,location,Bengaluru,
+T026,modify,practice,Server B runs Ubuntu 22.,internal_database,2024-01-01,Server B runs Ubuntu 22.04.,internal_database,2025-06-15,MODIFY,Server B,operating_system,Ubuntu 22.04,
+T027,modify,practice,Server D runs Python 3.11.,internal_database,2024-01-01,Server D runs Python 3.11.8.,internal_database,2025-06-15,MODIFY,Server D,python_version,3.11.8,
+T028,modify,test,Server A is owned by Anil Kumr.,verified_admin,2024-01-01,Correction: Server A is owned by Anil Kumar.,verified_admin,2025-06-15,MODIFY,Server A,owner,Anil Kumar,
+T029,context,practice,Server A in production runs Python 3.12.,verified_admin,2024-01-01,Server A in staging runs Python 3.10.,verified_admin,2025-06-15,COEXIST,Server A,python_version,3.12;3.10,
+T030,context,practice,Employee A works in Finance.,verified_admin,2024-01-01,Employee A temporarily supports HR.,known_user,2025-03-01,COEXIST,Employee A,department,Finance;HR,
+T031,context,test,Server B in production runs Ubuntu 22.04.,internal_database,2024-01-01,Server B in test runs Ubuntu 24.04.,internal_database,2025-06-15,COEXIST,Server B,operating_system,Ubuntu 22.04;Ubuntu 24.04,
+T032,context,practice,Server A runs Python 3.12.,verified_admin,2025-06-10,Server A previously ran Python 3.10 until 2025-06-10.,verified_admin,2025-07-01,COEXIST,Server A,python_version,3.12,
+T033,context,practice,Server A runs Python 3.12.,verified_admin,2025-06-10,Server A used to run Python 3.10 from 2023-01-01 until 2024-12-31.,verified_admin,2025-07-01,COEXIST,Server A,python_version,3.12,
+T034,context,test,Server B in production runs Python 3.11.,verified_admin,2024-01-01,Server B in staging runs Python 3.9.,internal_database,2025-06-15,COEXIST,Server B,python_version,3.11;3.9,
+T035,context,practice,Employee A works in HR.,verified_admin,2024-01-01,Employee A temporarily supports Finance while remaining in HR.,known_user,2025-03-01,COEXIST,Employee A,department,HR;Finance,
+T036,context,practice,Server C in production is located in Mumbai.,verified_admin,2024-01-01,Server C in staging is located in Pune.,internal_database,2025-06-15,COEXIST,Server C,location,Mumbai;Pune,
+T037,context,test,Server A status is Active.,internal_database,2024-01-01,Server A is temporarily in Maintenance.,verified_admin,2025-06-15,COEXIST,Server A,status,Active;Maintenance,
+T038,source,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Server A runs Python 3.10.,unknown_user,2025-06-12,REJECT,Server A,python_version,3.12,
+T039,source,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Server A now runs Python 3.8.,known_user,2025-06-12,REJECT,Server A,python_version,3.12,
+T040,source,test,Server B runs Ubuntu 22.04.,internal_database,2024-01-01,Server B now runs Ubuntu 18.04.,unknown_user,2025-06-12,REJECT,Server B,operating_system,Ubuntu 22.04,
+T041,source,practice,Server A runs Python 3.12.,verified_admin,2025-06-10,Server A runs Python 3.10.,outdated_document,2023-03-01,REJECT,Server A,python_version,3.12,
+T042,source,practice,Server A in production runs Python 3.12.,verified_admin,2024-01-01,Server A in production now runs Python 3.6.,unknown_user,2025-06-12,REJECT,Server A,python_version,3.12,
+T043,source,test,Server A runs Python 3.9.,known_user,2024-01-01,Server A now runs Python 3.12.,verified_admin,2025-06-12,REPLACE,Server A,python_version,3.12,3.9
+T044,source,practice,Server F runs Python 3.7.,unknown_user,2024-01-01,Server F now runs Python 3.11.,verified_admin,2025-06-12,REPLACE,Server F,python_version,3.11,3.7
+T045,source,practice,Server B runs Ubuntu 22.04.,internal_database,2024-01-01,Server B now runs Ubuntu 24.04.,verified_admin,2025-06-12,REPLACE,Server B,operating_system,Ubuntu 24.04,Ubuntu 22.04
+T046,source,test,Server G runs Python 3.10.,known_user,2024-01-01,Server G now runs Python 3.11.,known_user,2025-06-12,REPLACE,Server G,python_version,3.11,3.10
+T047,uncertain,practice,Server A runs Python 3.10.,verified_admin,2025-06-10,Server A runs Python 3.12.,verified_admin,2025-06-10,FLAG_FOR_REVIEW,Server A,python_version,3.10,
+T048,uncertain,practice,Server B runs Ubuntu 22.04.,internal_database,2025-05-01,Server B runs Ubuntu 24.04.,verified_admin,2025-05-01,FLAG_FOR_REVIEW,Server B,operating_system,Ubuntu 22.04,
+T049,uncertain,test,Server A in production runs Python 3.12.||Server A in staging runs Python 3.10.,verified_admin,2024-01-01,Server A now runs Python 3.11.,verified_admin,2025-06-15,FLAG_FOR_REVIEW,Server A,python_version,3.12;3.10,
+T050,uncertain,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Server A feels slow today.,verified_admin,2025-06-15,FLAG_FOR_REVIEW,Server A,python_version,3.12,
+T051,uncertain,practice,Server H runs Python 3.7.,unknown_user,2024-01-01,Server H now runs Python 3.9.,unknown_user,2025-06-15,FLAG_FOR_REVIEW,Server H,python_version,3.7,
+T052,uncertain,test,Server B runs Ubuntu 22.04.,internal_database,2024-01-01,Server B now runs Ubuntu 24.04.,known_user,2025-06-15,FLAG_FOR_REVIEW,Server B,operating_system,Ubuntu 22.04,
+T053,uncertain,practice,Employee A works in Finance.,verified_admin,2025-03-01,Employee A works in HR.,verified_admin,2025-03-01,FLAG_FOR_REVIEW,Employee A,department,Finance,
+T054,uncertain,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Maybe the server got upgraded.,verified_admin,2025-06-15,FLAG_FOR_REVIEW,Server A,python_version,3.12,
+T055,uncertain,test,Server G in production runs Python 3.10.,known_user,2024-01-01,Server G in production now runs Python 3.11.,known_user,2025-06-12,FLAG_FOR_REVIEW,Server G,python_version,3.10,
+T056,new_information,practice,,verified_admin,2024-01-01,Server H runs Python 3.12.,verified_admin,2025-06-15,ADD_NEW,Server H,python_version,3.12,
+T057,new_information,practice,Server A runs Python 3.12.,verified_admin,2024-01-01,Server A is owned by Anil Kumar.,verified_admin,2025-06-15,ADD_NEW,Server A,owner,Anil Kumar,

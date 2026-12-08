@@ -1,0 +1,18 @@
+[
+ {"text": "Server A in production runs Python 3.10.", "source_type": "verified_admin", "source_id": "admin_ravi", "recorded_at": "2024-01-01"},
+ {"text": "Server A in staging runs Python 3.9.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-01-01"},
+ {"text": "Server A runs Ubuntu 20.04.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-01-01"},
+ {"text": "Server A is located in Bengaluru.", "source_type": "verified_admin", "source_id": "admin_ravi", "recorded_at": "2024-01-01"},
+ {"text": "Server A status is Active.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-01-01"},
+ {"text": "Server B runs Python 3.11.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-02-01"},
+ {"text": "Server B runs Ubuntu 22.04.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-02-01"},
+ {"text": "Server B is located in Mumbai.", "source_type": "verified_admin", "source_id": "admin_ravi", "recorded_at": "2024-02-01"},
+ {"text": "Server B status is Active.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-02-01"},
+ {"text": "Server C runs Python 3.8.", "source_type": "known_user", "source_id": "dev_meena", "recorded_at": "2024-03-01"},
+ {"text": "Server C is located in Chennai.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-03-01"},
+ {"text": "Project Falcon is owned by Priya Sharma.", "source_type": "verified_admin", "source_id": "admin_ravi", "recorded_at": "2024-01-15"},
+ {"text": "Project Falcon status is Active.", "source_type": "internal_database", "source_id": "cmdb", "recorded_at": "2024-01-15"},
+ {"text": "Server A is owned by Anil Kumar.", "source_type": "verified_admin", "source_id": "admin_ravi", "recorded_at": "2024-01-01"},
+ {"text": "Employee A works in Finance.", "source_type": "internal_database", "source_id": "hr_db", "recorded_at": "2024-01-01"},
+ {"text": "Employee B works in Engineering.", "source_type": "internal_database", "source_id": "hr_db", "recorded_at": "2024-01-01"}
+]

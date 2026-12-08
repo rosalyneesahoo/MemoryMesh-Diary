@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Private Diary</title><style>
+:root{--bg:#f3ede3;--card:#fffdf8;--ink:#33291f;--mute:#8a7b69;--line:#e4d9c8;--acc:#8c4a3c}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1714;--card:#262019;--ink:#eee4d5;--mute:#a4937e;--line:#3b3228;--acc:#d08a72;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 60px}h1,textarea,.text{font-family:Georgia,serif}h1{margin:0;font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit}
+button.on,button.main{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+textarea,input,select{width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
+select option{background:var(--card)}textarea{min-height:220px;line-height:1.8;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.row>input,.row>select{width:auto;flex:1}
+.mute{color:var(--mute);font-size:13px}.text{white-space:pre-wrap;font-size:17px}.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:0 6px;font-size:11px;margin-right:6px}
+.fact{border-top:1px dashed var(--line);padding:6px 0}.err{color:#c0392b}.hide{display:none}
+</style></head><body><main>
+<h1>📔 My Private Diary</h1><div class="mute" id="status"></div>
+<div id="lock" class="card hide"><input id="code" type="password" placeholder="Passcode"><div class="row"><button class="main" id="unlock">Open diary</button></div></div>
+<div id="app" class="hide">
+<nav id="nav"></nav>
+<section id="write">
+ <div class="card"><textarea id="text" placeholder="Dear diary, today..."></textarea>
+ <div class="row"><input type="date" id="day"><button class="main" id="save">Save entry</button></div><div class="mute">Ctrl + Enter also saves.</div></div>
+ <div id="result"></div></section>
+<section id="facts" class="hide"><div class="card"><b>Add single pieces of information or test cases</b>
+ <div class="mute">One per line. Each line is stored and judged on its own, in order.</div>
+ <textarea id="lines" style="min-height:120px" placeholder="I live in Mysuru.&#10;I moved to Bengaluru."></textarea>
+ <div class="row"><input type="date" id="fday"><select id="source">
+ <option value="me">Source: me</option><option value="verified_admin">Verified admin</option><option value="internal_database">Internal database</option>
+ <option value="known_user">Known user</option><option value="unknown_user">Unknown user</option><option value="outdated_document">Outdated document</option></select>
+ <button class="main" id="addlines">Add</button></div></div><div id="fresult"></div></section>
+<section id="ask" class="hide"><div class="card"><input id="question" placeholder="Where do I live now? Where did I live before?"><div class="row"><button class="main" id="askbtn">Ask my diary</button></div></div><div id="answers"></div></section>
+<section id="past" class="hide"><input id="filter" placeholder="Search entries" style="margin-bottom:12px"><div id="list"></div></section>
+<section id="memory" class="hide"></section>
+<section id="review" class="hide"></section>
+<section id="settings" class="hide"><div class="card"><b>Passcode lock</b><div class="row"><input id="newcode" type="password" placeholder="New passcode (4+ characters)"><button id="setcode">Set</button><button id="locknow">Lock now</button></div>
+ <p class="mute">The passcode locks this screen. The diary.db file on your computer is not encrypted. With a Gemini key, the text being analysed or asked about is sent to Google.</p></div></section>
+</div></main><script>
+const $=id=>document.getElementById(id);let token="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+async function api(p,b={}){const r=await fetch("/api/"+p,{method:"POST",headers:{"Content-Type":"application/json","X-Token":token},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+const fact=f=>`<div class="fact"><span class="tag">${esc(f.action)}</span><b>${esc(f.subject)}</b> · ${esc(f.attribute.replace(/_/g," "))}: ${esc(f.value)}<div class="mute">${esc(f.reason)}</div></div>`;
+const entry=e=>`<div class="card"><div class="mute">${esc(e.day)}${e.mood?" · "+esc(e.mood):""}${e.source!="me"?" · "+esc(e.source):""}</div><div class="text">${esc(e.text)}</div>
+${e.summary?`<p class="mute">${esc(e.summary)} ${e.tags.map(t=>"#"+esc(t)).join(" ")}</p>`:""}
+${e.error?`<p class="err">Saved, but not analysed yet: ${esc(e.error)}</p><button data-again="${e.id}">Analyse again</button>`:""}
+${e.facts.length?`<details><summary class="mute">What I remembered (${e.facts.length})</summary>${e.facts.map(fact).join("")}</details>`:""}
+<div class="row"><button data-del="${e.id}">Delete</button></div></div>`;
+const tabs={write:"Write",facts:"Add facts",ask:"Ask",past:"Entries",memory:"Memory",review:"Review",settings:"Lock"};
+let tab="write",all=[];
+$("nav").innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join("");
+async function show(t){tab=t;for(const k in tabs){$(k).classList.toggle("hide",k!=t);document.querySelector(`[data-tab=${k}]`).classList.toggle("on",k==t)}
+ if(t=="past"){all=await api("entries");list()}
+ if(t=="memory"){const m=await api("memories");const g={};m.forEach(f=>(g[f.subject]??=[]).push(f));
+  $("memory").innerHTML=Object.entries(g).map(([s,fs])=>`<div class="card"><b>${esc(s)}</b>${fs.map(f=>`<div class="fact">${esc(f.attribute.replace(/_/g," "))}: <b>${esc(f.value)}</b> <span class="tag">${esc(f.status)}</span><div class="mute">${esc(f.valid_from)} → ${esc(f.valid_to||"now")} · ${esc(f.action)} · trust ${f.trust}${f.support?" · supported ×"+f.support:""}<br>${esc(f.reason)}</div></div>`).join("")}</div>`).join("")||"<p class=mute>Nothing remembered yet.</p>"}
+ if(t=="review"){const m=await api("memories");const p=m.filter(f=>f.status=="pending");
+  $("review").innerHTML=p.map(f=>{const o=m.find(x=>x.id==f.old_id);return `<div class="card">${fact(f)}${o?`<div class="mute">Stored now: ${esc(o.value)}</div>`:""}<div class="row">${o?`<button data-res="replace" data-id="${f.id}">Use new</button><button data-res="keep_both" data-id="${f.id}">Keep both</button>`:`<button data-res="keep_both" data-id="${f.id}">Confirm</button>`}<button data-res="discard" data-id="${f.id}">Discard</button></div></div>`}).join("")||"<p class=mute>Nothing to review.</p>"}}
+function list(){const q=$("filter").value.toLowerCase();$("list").innerHTML=all.filter(e=>(e.text+e.day+e.tags).toLowerCase().includes(q)).map(entry).join("")||"<p class=mute>No entries.</p>"}
+async function busy(btn,fn){const old=btn.textContent;btn.disabled=true;btn.textContent="Working…";try{await fn()}catch(e){alert(e.message)}btn.disabled=false;btn.textContent=old}
+$("save").onclick=()=>busy($("save"),async()=>{const e=await api("add",{text:$("text").value,day:$("day").value});$("text").value="";localStorage.removeItem("draft");$("result").innerHTML=entry(e)});
+$("addlines").onclick=()=>busy($("addlines"),async()=>{const ls=$("lines").value.split("\n").filter(x=>x.trim());$("fresult").innerHTML="";
+ for(let i=0;i<ls.length;i++){const e=await api("add",{text:ls[i],day:$("fday").value,source:$("source").value});$("fresult").insertAdjacentHTML("beforeend",entry(e));$("lines").value=ls.slice(i+1).join("\n")}});
+$("askbtn").onclick=()=>busy($("askbtn"),async()=>{const q=$("question").value;const r=await api("ask",{question:q});$("answers").insertAdjacentHTML("afterbegin",`<div class="card"><div class="mute">${esc(q)}</div><div class="text">${esc(r.answer)}</div></div>`)});
+$("question").onkeydown=e=>{if(e.key=="Enter")$("askbtn").click()};
+$("text").onkeydown=e=>{if(e.key=="Enter"&&(e.ctrlKey||e.metaKey)&&!$("save").disabled)$("save").click()};
+$("text").oninput=()=>localStorage.setItem("draft",$("text").value);$("filter").oninput=list;
+document.body.addEventListener("click",async ev=>{const d=ev.target.dataset;try{
+ if(d.tab)await show(d.tab);
+ if(d.again)await busy(ev.target,async()=>{const e=await api("analyse",{id:d.again});ev.target.closest(".card").outerHTML=entry(e)});
+ if(d.del&&confirm("Delete this entry and what was learned from it?")){await api("delete",{id:d.del});ev.target.closest(".card").remove()}
+ if(d.res){await api("resolve",{id:d.id,choice:d.res});await show("review")}}catch(e){alert(e.message)}});
+$("setcode").onclick=async()=>{try{token=(await api("passcode",{code:$("newcode").value})).token;$("newcode").value="";alert("Passcode set.")}catch(e){alert(e.message)}};
+$("locknow").onclick=async()=>{await api("lock");location.reload()};
+$("unlock").onclick=async()=>{try{token=(await api("unlock",{code:$("code").value})).token;$("code").value="";start()}catch(e){alert(e.message)}};
+$("code").onkeydown=e=>{if(e.key=="Enter")$("unlock").click()};
+async function start(){const s=await api("status");$("lock").classList.toggle("hide",!s.locked);$("app").classList.toggle("hide",s.locked);
+ $("status").innerHTML=(s.ai?"AI: "+esc(s.ai):"<span class=err>AI not set up: add your key to .env and restart.</span>")+` · Sentence-BERT ${s.sbert?"on":"off"} · DeBERTa ${s.deberta?"on":"off"}`;
+ if(!s.locked){const n=new Date();$("day").value=$("fday").value=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);$("text").value=localStorage.getItem("draft")||"";show(tab)}}
+start();
+</script></body></html>
