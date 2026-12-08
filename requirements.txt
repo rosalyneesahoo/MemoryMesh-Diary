@@ -1,0 +1,34 @@
+# --- core (needed for everything, runs offline with the fallback back-ends) ---
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.5
+streamlit>=1.35
+pandas
+numpy
+pytest
+httpx
+
+# --- real models (Phase 1 target: Sentence-BERT + DeBERTa NLI) ---
+# Without these the app still runs using offline stand-ins (see README).
+transformers
+torch
+sentence-transformers
+sentencepiece
+protobuf
+
+# --- Phase 2 ---
+scikit-learn
+xgboost
+shap
+matplotlib
+joblib
+python-docx
+
+# --- Phase 3 (research) ---
+pgmpy>=1.1,<1.3     # 1.3 renames the estimator classes used in research/bayesnet.py
+scipy
+
+# --- optional ---
+# anthropic          # LLM fact extraction (extract.extract_llm); needs ANTHROPIC_API_KEY in .env
+# neo4j              # only for MemoryGraph.sync_neo4j (untested)
+# faiss-cpu          # when memories reach the thousands

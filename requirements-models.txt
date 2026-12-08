@@ -1,0 +1,7 @@
+# Optional: real Sentence-BERT + DeBERTa (large download). The diary runs without these.
+numpy
+torch
+transformers
+sentence-transformers
+sentencepiece
+protobuf
