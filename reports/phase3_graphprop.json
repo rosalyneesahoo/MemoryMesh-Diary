@@ -1,0 +1,123 @@
+{
+  "homophily": {
+    "shared named entities": {
+      "edges_between_groups": 828,
+      "same_action_share": 0.213768115942029,
+      "chance": 0.20595183661027283,
+      "edges_incl_same_group": 834,
+      "same_action_share_incl_same_group": 0.21223021582733814
+    },
+    "semantic 5-NN": {
+      "edges_between_groups": 1249,
+      "same_action_share": 0.24579663730984788,
+      "chance": 0.20595183661027283,
+      "edges_incl_same_group": 1249,
+      "same_action_share_incl_same_group": 0.24579663730984788
+    },
+    "both": {
+      "edges_between_groups": 1848,
+      "same_action_share": 0.22997835497835498,
+      "chance": 0.20595183661027283,
+      "edges_incl_same_group": 1854,
+      "same_action_share_incl_same_group": 0.22923408845738943
+    }
+  },
+  "agg": {
+    "node features only": {
+      "accuracy": 0.4876543209876543,
+      "macro_f1": 0.40261104440593964,
+      "log_loss": 1.3486011029907254
+    },
+    "SGC (K=2) on entity graph": {
+      "accuracy": 0.3271604938271605,
+      "macro_f1": 0.28447493880543756,
+      "log_loss": 1.7687804218508696
+    },
+    "SGC (K=2) on kNN graph": {
+      "accuracy": 0.3168724279835391,
+      "macro_f1": 0.2916791517405408,
+      "log_loss": 1.7180318224309918
+    },
+    "SGC (K=2) on both graphs": {
+      "accuracy": 0.2839506172839506,
+      "macro_f1": 0.27699893213298193,
+      "log_loss": 1.743803064070101
+    },
+    "[X, A X] on both graphs": {
+      "accuracy": 0.5133744855967078,
+      "macro_f1": 0.42683551993772867,
+      "log_loss": 1.3447888881036627
+    },
+    "fixed-attention propagation on both graphs": {
+      "accuracy": 0.51440329218107,
+      "macro_f1": 0.4383193292000908,
+      "log_loss": 1.3636433378989927
+    }
+  },
+  "boot": {
+    "SGC (K=2) on entity graph": [
+      -0.16049382716049382,
+      -0.22085889570552147,
+      -0.09809521735764336
+    ],
+    "SGC (K=2) on kNN graph": [
+      -0.17592592592592593,
+      -0.2382481535758999,
+      -0.11249053030303036
+    ],
+    "SGC (K=2) on both graphs": [
+      -0.1882716049382716,
+      -0.255536813101219,
+      -0.12307692307692308
+    ],
+    "[X, A X] on both graphs": [
+      0.027777777777777776,
+      -0.018634991582980206,
+      0.07476635514018691
+    ],
+    "fixed-attention propagation on both graphs": [
+      0.040123456790123455,
+      0.002963525835866266,
+      0.08
+    ]
+  },
+  "prov": {
+    "sessions": 107,
+    "memories_total": 185,
+    "edges_total": 106,
+    "largest_component_anywhere": 2,
+    "longest_history_chain_anywhere": 2,
+    "mean_memories_per_session": 1.7289719626168225,
+    "sessions_with_any_edge": 67
+  },
+  "lodo": {
+    "node features only": {
+      "accuracy": 0.345679012345679,
+      "macro_f1": 0.23530816420369144,
+      "ci": [
+        0,
+        0,
+        0
+      ]
+    },
+    "[X, A X] on both graphs": {
+      "accuracy": 0.4228395061728395,
+      "macro_f1": 0.2853492284386593,
+      "ci": [
+        0.07716049382716049,
+        0.03058103975535168,
+        0.12234176482505127
+      ]
+    },
+    "fixed-attention propagation on both graphs": {
+      "accuracy": 0.38271604938271603,
+      "macro_f1": 0.23791552513462053,
+      "ci": [
+        0.037037037037037035,
+        -0.0061162079510703364,
+        0.07523676209540356
+      ]
+    }
+  },
+  "knn_same_document_share": 0.4403522818254604
+}

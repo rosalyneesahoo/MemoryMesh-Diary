@@ -1,0 +1,251 @@
+{
+  "A  matched noise model": {
+    "policies": {
+      "latest wins": {
+        "accuracy": 0.6885738004164625,
+        "ci": [
+          0.6801679966870052,
+          0.6970924608935498
+        ],
+        "change_detection_rate": 0.8744493392070485,
+        "mean_delay_days": 6.168136020151134,
+        "flips_per_year": 25.11
+      },
+      "trust rule (Phase 1 style)": {
+        "accuracy": 0.7594799822057343,
+        "ci": [
+          0.7479849917991115,
+          0.7716202245154056
+        ],
+        "change_detection_rate": 0.7797356828193832,
+        "mean_delay_days": 10.913135593220339,
+        "flips_per_year": 6.94
+      },
+      "weighted vote (last 5)": {
+        "accuracy": 0.7397679997621635,
+        "ci": [
+          0.7291168390305278,
+          0.7525291671682124
+        ],
+        "change_detection_rate": 0.7329295154185022,
+        "mean_delay_days": 14.268219383921863,
+        "flips_per_year": 6.426666666666667
+      },
+      "HMM, assumed defaults": {
+        "accuracy": 0.7990782246346172,
+        "ci": [
+          0.7891757261562514,
+          0.8095338120151367
+        ],
+        "change_detection_rate": 0.8127753303964758,
+        "mean_delay_days": 9.907181571815718,
+        "flips_per_year": 7.973333333333334
+      },
+      "HMM, parameters learned by EM": {
+        "accuracy": 0.8000899890580698,
+        "ci": [
+          0.7906956575564074,
+          0.8098286098227993
+        ],
+        "change_detection_rate": 0.8155286343612335,
+        "mean_delay_days": 9.36326806212019,
+        "flips_per_year": 8.613333333333333
+      },
+      "HMM, oracle parameters": {
+        "accuracy": 0.8009634672427611,
+        "ci": [
+          0.7924075585381221,
+          0.8109905567331943
+        ],
+        "change_detection_rate": 0.8210352422907489,
+        "mean_delay_days": 9.097920858484239,
+        "flips_per_year": 8.936666666666667
+      }
+    },
+    "true_flips_per_year": 6.053333333333334,
+    "em": {
+      "learned_accuracy": {
+        "verified_admin": 0.9452987232157637,
+        "internal_database": 0.8947254607081301,
+        "known_user": 0.7504310840010554,
+        "unknown_user": 0.5314395281855828,
+        "outdated_document": 0.36666120524895823
+      },
+      "learned_change_rate": 0.015576102928482933,
+      "true_accuracy": {
+        "verified_admin": 0.95,
+        "internal_database": 0.9,
+        "known_user": 0.75,
+        "unknown_user": 0.55,
+        "outdated_document": 0.4
+      },
+      "true_change_rate": 0.016666666666666666
+    }
+  },
+  "B  mis-specified (sources worse than assumed, faster changes, stale docs)": {
+    "policies": {
+      "latest wins": {
+        "accuracy": 0.5568886038277804,
+        "ci": [
+          0.5478721992052678,
+          0.5657906919955478
+        ],
+        "change_detection_rate": 0.7815746309458721,
+        "mean_delay_days": 5.7726477789436865,
+        "flips_per_year": 32.28333333333333
+      },
+      "trust rule (Phase 1 style)": {
+        "accuracy": 0.5945494469101419,
+        "ci": [
+          0.5825614640818692,
+          0.6067788683736224
+        ],
+        "change_detection_rate": 0.6596500820120285,
+        "mean_delay_days": 8.401574803149606,
+        "flips_per_year": 11.343333333333334
+      },
+      "weighted vote (last 5)": {
+        "accuracy": 0.5697385249931929,
+        "ci": [
+          0.5580567601360299,
+          0.5816163226166094
+        ],
+        "change_detection_rate": 0.6096227446692182,
+        "mean_delay_days": 11.010313901345292,
+        "flips_per_year": 10.61
+      },
+      "HMM, assumed defaults": {
+        "accuracy": 0.6302619466632663,
+        "ci": [
+          0.6190916669789109,
+          0.6408369861276239
+        ],
+        "change_detection_rate": 0.6894477856752323,
+        "mean_delay_days": 8.38263283108644,
+        "flips_per_year": 13.693333333333333
+      },
+      "HMM, parameters learned by EM": {
+        "accuracy": 0.6371230668941146,
+        "ci": [
+          0.6263024713924877,
+          0.6475880024495072
+        ],
+        "change_detection_rate": 0.7126845270639693,
+        "mean_delay_days": 7.741848868431147,
+        "flips_per_year": 15.516666666666667
+      },
+      "HMM, oracle parameters": {
+        "accuracy": 0.6364754371752852,
+        "ci": [
+          0.624762728060798,
+          0.647365546652668
+        ],
+        "change_detection_rate": 0.7159650082012028,
+        "mean_delay_days": 7.647575410462008,
+        "flips_per_year": 15.896666666666667
+      }
+    },
+    "true_flips_per_year": 12.193333333333333,
+    "em": {
+      "learned_accuracy": {
+        "verified_admin": 0.9203679537477072,
+        "internal_database": 0.7793922323992319,
+        "known_user": 0.5984789645789471,
+        "unknown_user": 0.43899218891693664,
+        "outdated_document": 0.35617195417800523
+      },
+      "learned_change_rate": 0.031653198429949445,
+      "true_accuracy": {
+        "verified_admin": 0.92,
+        "internal_database": 0.78,
+        "known_user": 0.6,
+        "unknown_user": 0.45,
+        "outdated_document": 0.3
+      },
+      "true_change_rate": 0.03333333333333333
+    }
+  },
+  "C  sparse and noisy (few reports)": {
+    "policies": {
+      "latest wins": {
+        "accuracy": 0.5233058915147734,
+        "ci": [
+          0.5069031859698759,
+          0.5388385387213616
+        ],
+        "change_detection_rate": 0.6450749464668094,
+        "mean_delay_days": 15.49045643153527,
+        "flips_per_year": 8.42
+      },
+      "trust rule (Phase 1 style)": {
+        "accuracy": 0.5132175614806269,
+        "ci": [
+          0.49132126093666734,
+          0.5324526909484701
+        ],
+        "change_detection_rate": 0.5182012847965739,
+        "mean_delay_days": 18.834710743801654,
+        "flips_per_year": 3.33
+      },
+      "weighted vote (last 5)": {
+        "accuracy": 0.47456486321617924,
+        "ci": [
+          0.45496384275219476,
+          0.4942569831180367
+        ],
+        "change_detection_rate": 0.4555674518201285,
+        "mean_delay_days": 22.7262044653349,
+        "flips_per_year": 2.84
+      },
+      "HMM, assumed defaults": {
+        "accuracy": 0.5522014651000294,
+        "ci": [
+          0.5341932142206208,
+          0.568798675548374
+        ],
+        "change_detection_rate": 0.5845824411134903,
+        "mean_delay_days": 17.602564102564102,
+        "flips_per_year": 5.236666666666666
+      },
+      "HMM, parameters learned by EM": {
+        "accuracy": 0.554526961505774,
+        "ci": [
+          0.5362942676812549,
+          0.5725279415224542
+        ],
+        "change_detection_rate": 0.5808351177730193,
+        "mean_delay_days": 17.70414746543779,
+        "flips_per_year": 5.123333333333333
+      },
+      "HMM, oracle parameters": {
+        "accuracy": 0.5550562782657138,
+        "ci": [
+          0.5364568540148066,
+          0.5728734766165312
+        ],
+        "change_detection_rate": 0.591541755888651,
+        "mean_delay_days": 17.398190045248867,
+        "flips_per_year": 5.46
+      }
+    },
+    "true_flips_per_year": 6.226666666666667,
+    "em": {
+      "learned_accuracy": {
+        "verified_admin": 0.8492080786435408,
+        "internal_database": 0.8042890785399867,
+        "known_user": 0.6677434242470568,
+        "unknown_user": 0.4365008899413069,
+        "outdated_document": 0.355468205902452
+      },
+      "learned_change_rate": 0.0135477448833469,
+      "true_accuracy": {
+        "verified_admin": 0.9,
+        "internal_database": 0.8,
+        "known_user": 0.65,
+        "unknown_user": 0.5,
+        "outdated_document": 0.35
+      },
+      "true_change_rate": 0.016666666666666666
+    }
+  }
+}

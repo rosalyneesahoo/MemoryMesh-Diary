@@ -1,0 +1,266 @@
+{
+  "results": {
+    "0.1": {
+      "LinUCB": {
+        "reward": 0.8761522633744857,
+        "sd": 0.01686739611808628,
+        "ask_rate": 0.9689300411522634
+      },
+      "LinTS": {
+        "reward": 0.8688168724279837,
+        "sd": 0.01694844176416615,
+        "ask_rate": 0.9661522633744857
+      },
+      "eps-greedy": {
+        "reward": 0.83261316872428,
+        "sd": 0.01854290803602521,
+        "ask_rate": 0.9351851851851852
+      },
+      "static threshold, tuned on first 50": {
+        "reward": 0.872396593673966,
+        "sd": 0.0320078726270871,
+        "ask_rate": 0.9086374695863747
+      },
+      "always AUTO": {
+        "reward": -0.25308641975308643,
+        "sd": 0.0,
+        "ask_rate": 0.0
+      },
+      "always ASK": {
+        "reward": 0.9000000000000002,
+        "sd": 0.0,
+        "ask_rate": 1.0
+      },
+      "oracle (best action per item)": {
+        "reward": 0.9503086419753086,
+        "sd": 0.0,
+        "ask_rate": 0.49691358024691357
+      },
+      "static threshold, tuned with hindsight": {
+        "reward": 0.9030864197530867,
+        "sd": 0.0,
+        "ask_rate": 0.9691358024691358
+      },
+      "_best_tau": 0.74
+    },
+    "0.3": {
+      "LinUCB": {
+        "reward": 0.6722222222222224,
+        "sd": 0.020522718739328608,
+        "ask_rate": 0.9629629629629631
+      },
+      "LinTS": {
+        "reward": 0.6666255144032924,
+        "sd": 0.015966813030762535,
+        "ask_rate": 0.9555555555555557
+      },
+      "eps-greedy": {
+        "reward": 0.6346399176954733,
+        "sd": 0.01481238906180801,
+        "ask_rate": 0.9126543209876543
+      },
+      "static threshold, tuned on first 50": {
+        "reward": 0.6792214111922144,
+        "sd": 0.041987718302239616,
+        "ask_rate": 0.8875912408759123
+      },
+      "always AUTO": {
+        "reward": -0.25308641975308643,
+        "sd": 0.0,
+        "ask_rate": 0.0
+      },
+      "always ASK": {
+        "reward": 0.7000000000000002,
+        "sd": 0.0,
+        "ask_rate": 1.0
+      },
+      "oracle (best action per item)": {
+        "reward": 0.8509259259259261,
+        "sd": 0.0,
+        "ask_rate": 0.49691358024691357
+      },
+      "static threshold, tuned with hindsight": {
+        "reward": 0.709567901234568,
+        "sd": 0.0,
+        "ask_rate": 0.9475308641975309
+      },
+      "_best_tau": 0.7
+    },
+    "0.5": {
+      "LinUCB": {
+        "reward": 0.46332304526748974,
+        "sd": 0.019592013569702905,
+        "ask_rate": 0.9338477366255145
+      },
+      "LinTS": {
+        "reward": 0.4700617283950618,
+        "sd": 0.016426790781147,
+        "ask_rate": 0.9364197530864197
+      },
+      "eps-greedy": {
+        "reward": 0.4389403292181069,
+        "sd": 0.01840536129570613,
+        "ask_rate": 0.8801440329218108
+      },
+      "static threshold, tuned on first 50": {
+        "reward": 0.4951338199513382,
+        "sd": 0.027871893177559198,
+        "ask_rate": 0.8564476885644768
+      },
+      "always AUTO": {
+        "reward": -0.25308641975308643,
+        "sd": 0.0,
+        "ask_rate": 0.0
+      },
+      "always ASK": {
+        "reward": 0.5,
+        "sd": 0.0,
+        "ask_rate": 1.0
+      },
+      "oracle (best action per item)": {
+        "reward": 0.7515432098765432,
+        "sd": 0.0,
+        "ask_rate": 0.49691358024691357
+      },
+      "static threshold, tuned with hindsight": {
+        "reward": 0.5200617283950617,
+        "sd": 0.0,
+        "ask_rate": 0.9475308641975309
+      },
+      "_best_tau": 0.7
+    },
+    "0.7": {
+      "LinUCB": {
+        "reward": 0.2740123456790124,
+        "sd": 0.017685553253518713,
+        "ask_rate": 0.8866255144032922
+      },
+      "LinTS": {
+        "reward": 0.27162551440329225,
+        "sd": 0.017614586881871074,
+        "ask_rate": 0.8903292181069958
+      },
+      "eps-greedy": {
+        "reward": 0.25568930041152266,
+        "sd": 0.017439534047556954,
+        "ask_rate": 0.8375514403292182
+      },
+      "static threshold, tuned on first 50": {
+        "reward": 0.3157542579075426,
+        "sd": 0.027850658589678893,
+        "ask_rate": 0.7925790754257908
+      },
+      "always AUTO": {
+        "reward": -0.25308641975308643,
+        "sd": 0.0,
+        "ask_rate": 0.0
+      },
+      "always ASK": {
+        "reward": 0.3,
+        "sd": 0.0,
+        "ask_rate": 1.0
+      },
+      "oracle (best action per item)": {
+        "reward": 0.6521604938271603,
+        "sd": 0.0,
+        "ask_rate": 0.49691358024691357
+      },
+      "static threshold, tuned with hindsight": {
+        "reward": 0.341358024691358,
+        "sd": 0.0,
+        "ask_rate": 0.8703703703703703
+      },
+      "_best_tau": 0.6000000000000001
+    },
+    "0.9": {
+      "LinUCB": {
+        "reward": 0.08662551440329218,
+        "sd": 0.02587607068752543,
+        "ask_rate": 0.8333333333333333
+      },
+      "LinTS": {
+        "reward": 0.09130658436213991,
+        "sd": 0.018775156426510717,
+        "ask_rate": 0.8420781893004115
+      },
+      "eps-greedy": {
+        "reward": 0.08828189300411524,
+        "sd": 0.03142964377110329,
+        "ask_rate": 0.7686213991769547
+      },
+      "static threshold, tuned on first 50": {
+        "reward": 0.15233576642335767,
+        "sd": 0.038009577858099525,
+        "ask_rate": 0.7058394160583942
+      },
+      "always AUTO": {
+        "reward": -0.25308641975308643,
+        "sd": 0.0,
+        "ask_rate": 0.0
+      },
+      "always ASK": {
+        "reward": 0.09999999999999998,
+        "sd": 0.0,
+        "ask_rate": 1.0
+      },
+      "oracle (best action per item)": {
+        "reward": 0.5527777777777777,
+        "sd": 0.0,
+        "ask_rate": 0.49691358024691357
+      },
+      "static threshold, tuned with hindsight": {
+        "reward": 0.18456790123456793,
+        "sd": 0.0,
+        "ask_rate": 0.7345679012345679
+      },
+      "_best_tau": 0.52
+    }
+  },
+  "no_floor": {
+    "LinUCB": {
+      "reward": 0.4705246913580247,
+      "sd": 0.0159995963312133,
+      "ask_rate": 0.9420781893004117
+    },
+    "LinTS": {
+      "reward": 0.47294238683127576,
+      "sd": 0.014153477308208387,
+      "ask_rate": 0.9442386831275721
+    },
+    "eps-greedy": {
+      "reward": 0.4328703703703703,
+      "sd": 0.0201278981566542,
+      "ask_rate": 0.8770576131687242
+    },
+    "static threshold, tuned on first 50": {
+      "reward": 0.4951338199513382,
+      "sd": 0.027871893177559198,
+      "ask_rate": 0.8564476885644768
+    },
+    "always AUTO": {
+      "reward": -0.25308641975308643,
+      "sd": 0.0,
+      "ask_rate": 0.0
+    },
+    "always ASK": {
+      "reward": 0.5,
+      "sd": 0.0,
+      "ask_rate": 1.0
+    },
+    "oracle (best action per item)": {
+      "reward": 0.7515432098765432,
+      "sd": 0.0,
+      "ask_rate": 0.49691358024691357
+    },
+    "static threshold, tuned with hindsight": {
+      "reward": 0.5200617283950617,
+      "sd": 0.0,
+      "ask_rate": 0.9475308641975309
+    },
+    "_best_tau": 0.7
+  },
+  "unsafe": {
+    "0.0": 2.1,
+    "0.3": 2.533333333333333
+  }
+}

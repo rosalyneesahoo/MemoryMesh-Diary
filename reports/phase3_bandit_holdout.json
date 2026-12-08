@@ -1,0 +1,29 @@
+{
+  "0.3": {
+    "LinUCB (frozen)": 0.6552631578947371,
+    "static threshold (tuned on dev)": 0.6407894736842108,
+    "always AUTO": -0.21052631578947367,
+    "always ASK": 0.7000000000000002,
+    "oracle": 0.8618421052631581,
+    "LinUCB ask rate": 0.9736842105263158,
+    "tau": 0.7
+  },
+  "0.5": {
+    "LinUCB (frozen)": 0.47368421052631576,
+    "static threshold (tuned on dev)": 0.45394736842105265,
+    "always AUTO": -0.21052631578947367,
+    "always ASK": 0.5,
+    "oracle": 0.7697368421052632,
+    "LinUCB ask rate": 0.9473684210526315,
+    "tau": 0.7
+  },
+  "0.7": {
+    "LinUCB (frozen)": 0.25000000000000006,
+    "static threshold (tuned on dev)": 0.2460526315789474,
+    "always AUTO": -0.21052631578947367,
+    "always ASK": 0.30000000000000004,
+    "oracle": 0.6776315789473684,
+    "LinUCB ask rate": 0.9210526315789473,
+    "tau": 0.6000000000000001
+  }
+}

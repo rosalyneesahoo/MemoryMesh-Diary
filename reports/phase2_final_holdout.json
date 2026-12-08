@@ -1,0 +1,83 @@
+{
+  "n_train": 324,
+  "n_holdout": 76,
+  "backends": {
+    "embeddings": "hashing-fallback",
+    "nli": "rule-based-fallback"
+  },
+  "label_counts_holdout": {
+    "REPLACE": 22,
+    "MODIFY": 1,
+    "COEXIST": 15,
+    "REJECT": 15,
+    "FLAG_FOR_REVIEW": 15,
+    "ADD_NEW": 5,
+    "LINK_SUPPORT": 3
+  },
+  "models": {
+    "majority": {
+      "n": 76,
+      "accuracy": 0.2894736842105263,
+      "macro_f1": 0.0641399416909621,
+      "unsafe_mutation_rate": 1.0,
+      "missed_change_rate": 0.0,
+      "ece": 0.011695906432748537
+    },
+    "rules": {
+      "n": 76,
+      "accuracy": 0.23684210526315788,
+      "macro_f1": 0.19980705732585433,
+      "unsafe_mutation_rate": 0.48484848484848486,
+      "missed_change_rate": 0.11627906976744186,
+      "ece": 0.7631578947368421
+    },
+    "logistic": {
+      "n": 76,
+      "accuracy": 0.4868421052631579,
+      "macro_f1": 0.3348460252326867,
+      "unsafe_mutation_rate": 0.30303030303030304,
+      "missed_change_rate": 0.09302325581395349,
+      "ece": 0.21556572851381803
+    },
+    "decision_tree": {
+      "n": 76,
+      "accuracy": 0.34210526315789475,
+      "macro_f1": 0.2570899978028347,
+      "unsafe_mutation_rate": 0.42424242424242425,
+      "missed_change_rate": 0.3023255813953488,
+      "ece": 0.23737753598516226
+    },
+    "random_forest": {
+      "n": 76,
+      "accuracy": 0.4473684210526316,
+      "macro_f1": 0.3154761904761905,
+      "unsafe_mutation_rate": 0.45454545454545453,
+      "missed_change_rate": 0.09302325581395349,
+      "ece": 0.11062965860612475
+    },
+    "xgboost": {
+      "n": 76,
+      "accuracy": 0.4868421052631579,
+      "macro_f1": 0.3546973803071364,
+      "unsafe_mutation_rate": 0.42424242424242425,
+      "missed_change_rate": 0.06976744186046512,
+      "ece": 0.23178873328786145
+    },
+    "tfidf_text": {
+      "n": 76,
+      "accuracy": 0.3684210526315789,
+      "macro_f1": 0.27101713567878977,
+      "unsafe_mutation_rate": 0.36363636363636365,
+      "missed_change_rate": 0.23255813953488372,
+      "ece": 0.13048159938364262
+    },
+    "ensemble": {
+      "n": 76,
+      "accuracy": 0.5394736842105263,
+      "macro_f1": 0.432939243842303,
+      "unsafe_mutation_rate": 0.3333333333333333,
+      "missed_change_rate": 0.06976744186046512,
+      "ece": 0.1314183784546411
+    }
+  }
+}
